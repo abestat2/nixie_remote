@@ -1,0 +1,2 @@
+dependencies:
+  espressif/m5_atom_s3: "*"
