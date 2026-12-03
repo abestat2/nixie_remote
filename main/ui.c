@@ -555,6 +555,9 @@ static lv_display_t *display_start(void)
             .buff_dma = true,
             .buff_spiram = false,
             .swap_bytes = BSP_LCD_BIGENDIAN ? true : false,
+            /* rotate in software: the panel's 128x128 window sits at an offset inside its
+             * larger RAM, so hardware swap_xy would put the image in the wrong place */
+            .sw_rotate = true,
         },
     };
     return lvgl_port_add_disp(&disp_cfg);
@@ -571,6 +574,8 @@ void ui_start(void)
 
     lv_display_t *disp = display_start();
     ESP_ERROR_CHECK(disp ? ESP_OK : ESP_FAIL);
+    /* rotate the image 90 degrees counter-clockwise (LVGL's 90 is clockwise, so use 270) */
+    lv_display_set_rotation(disp, LV_DISPLAY_ROTATION_90);
 
     bsp_display_lock(0);
     lv_obj_t *scr = lv_screen_active();
